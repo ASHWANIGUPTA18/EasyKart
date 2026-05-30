@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>weShop / easyKart — Interactive Project Guide</title>
+<style>
+  :root{
+    --bg:#0f172a;          /* slate-900 */
+    --bg2:#111827;          /* gray-900 */
+    --panel:#1e293b;        /* slate-800 */
+    --panel2:#0b1220;
+    --border:#334155;       /* slate-700 */
+    --text:#e2e8f0;         /* slate-200 */
+    --muted:#94a3b8;        /* slate-400 */
+    --accent:#f472b6;       /* pink-400 */
+    --accent2:#38bdf8;      /* sky-400 */
+    --good:#34d399;         /* emerald-400 */
+    --warn:#fbbf24;         /* amber-400 */
+    --bad:#f87171;          /* red-400 */
+    --code-bg:#0b1220;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Segoe UI', system-ui, sans-serif;line-height:1.55}
+  header{
+    background:linear-gradient(120deg,#7c3aed,#db2777,#f97316);
+    padding:30px 28px;color:white;
+  }
+  header h1{margin:0 0 6px 0;font-size:32px;letter-spacing:-0.5px}
+  header p{margin:0;opacity:.95}
+  .layout{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 110px)}
+  nav.side{
+    background:var(--bg2);border-right:1px solid var(--border);
+    padding:14px 0;position:sticky;top:0;height:100vh;overflow-y:auto;
+  }
+  nav.side h3{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;margin:14px 18px 6px}
+  nav.side button{
+    display:block;width:100%;text-align:left;background:transparent;color:var(--text);
+    border:none;padding:9px 18px;font-size:14px;cursor:pointer;border-left:3px solid transparent;
+  }
+  nav.side button:hover{background:#1f2937}
+  nav.side button.active{background:#1f2937;border-left-color:var(--accent);color:white;font-weight:600}
+  main{padding:28px 36px;max-width:1100px}
+  section{display:none;animation:fade .25s ease}
+  section.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  h2{font-size:26px;margin:0 0 4px 0;color:white}
+  h3{color:var(--accent2);margin-top:26px}
+  h4{color:var(--accent);margin-top:18px}
+  p{color:var(--text)}
+  .tag{display:inline-block;background:#0ea5e9;color:white;padding:2px 8px;border-radius:10px;font-size:11px;margin-right:6px;font-weight:600}
+  .tag.pink{background:#db2777}
+  .tag.green{background:#059669}
+  .tag.amber{background:#d97706}
+  .tag.gray{background:#475569}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin:14px 0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}.layout{grid-template-columns:1fr}nav.side{position:relative;height:auto}}
+  pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:14px;overflow:auto;font-size:13px;color:#cbd5e1}
+  code{font-family:'Fira Code',Consolas,monospace}
+  .kw{color:#c084fc}.fn{color:#60a5fa}.str{color:#86efac}.cmt{color:#64748b;font-style:italic}.num{color:#fbbf24}.var{color:#f472b6}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+  th,td{padding:9px 11px;border:1px solid var(--border);text-align:left;vertical-align:top}
+  th{background:#0b1220;color:var(--accent2)}
+  .flow{background:var(--panel2);border:1px dashed var(--border);border-radius:10px;padding:14px;margin:14px 0;font-family:'Fira Code',monospace;font-size:13px;white-space:pre;overflow:auto;color:#cbd5e1}
+  .pill{display:inline-block;padding:3px 10px;border-radius:14px;font-size:12px;font-weight:600}
+  .pill.r{background:#7f1d1d;color:#fecaca}
+  .pill.g{background:#064e3b;color:#a7f3d0}
+  .pill.b{background:#1e3a8a;color:#bfdbfe}
+  .pill.p{background:#581c87;color:#e9d5ff}
+  details{background:#0b1220;border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:8px 0}
+  details summary{cursor:pointer;font-weight:600;color:var(--accent2)}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 18px}
+  .legend span{background:#0b1220;padding:4px 10px;border-radius:6px;font-size:12px;border:1px solid var(--border)}
+  .quiz{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px;margin:12px 0}
+  .quiz button{display:block;width:100%;text-align:left;background:#0b1220;color:var(--text);border:1px solid var(--border);padding:8px 12px;margin:5px 0;border-radius:6px;cursor:pointer}
+  .quiz button:hover{border-color:var(--accent)}
+  .quiz button.correct{background:#064e3b;border-color:var(--good)}
+  .quiz button.wrong{background:#7f1d1d;border-color:var(--bad)}
+  .reveal{display:none;margin-top:8px;color:var(--good)}
+  .reveal.show{display:block}
+  .arrow{color:var(--accent2);font-weight:bold}
+  .filepath{font-family:'Fira Code',monospace;background:#0b1220;padding:2px 6px;border-radius:4px;font-size:12px;color:var(--warn)}
+  .step{display:flex;gap:12px;margin:10px 0;padding:10px;background:#0b1220;border-left:3px solid var(--accent2);border-radius:4px}
+  .step-num{background:var(--accent2);color:#0b1220;font-weight:bold;min-width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .step-body{flex:1}
+  .diagram{background:#0b1220;border:1px solid var(--border);border-radius:10px;padding:18px;margin:14px 0;text-align:center;font-family:'Fira Code',monospace;font-size:13px;white-space:pre;overflow:auto;color:#e2e8f0}
+  .badge{padding:3px 8px;border-radius:6px;font-weight:600;font-size:11px;display:inline-block}
+  .b-react{background:#0891b2;color:white}
+  .b-router{background:#dc2626;color:white}
+  .b-context{background:#7c3aed;color:white}
+  .b-api{background:#059669;color:white}
+  .b-form{background:#d97706;color:white}
+  .b-style{background:#0e7490;color:white}
+  footer{padding:18px;text-align:center;color:var(--muted);border-top:1px solid var(--border);background:var(--bg2)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🛒 weShop / easyKart — Interactive Project Guide</h1>
+  <p>A complete, beginner-friendly walkthrough of your React e-commerce app. Click any section in the sidebar.</p>
+</header>
+
+<div class="layout">
+  <nav class="side">
+    <h3>Start Here</h3>
+    <button class="navbtn active" data-target="overview">📋 Project Overview</button>
+    <button class="navbtn" data-target="stack">🧰 Tech Stack</button>
+    <button class="navbtn" data-target="folder">📁 Folder Structure</button>
+
+    <h3>How It Boots</h3>
+    <button class="navbtn" data-target="boot">🚀 Boot Sequence</button>
+    <button class="navbtn" data-target="providers">🧠 Providers (State)</button>
+
+    <h3>Routing & Pages</h3>
+    <button class="navbtn" data-target="routes">🗺️ Routes Map</button>
+    <button class="navbtn" data-target="pages">📄 Page Walkthroughs</button>
+
+    <h3>Data & API</h3>
+    <button class="navbtn" data-target="api">📡 API Layer</button>
+    <button class="navbtn" data-target="dataflow">🔁 Data Flow Diagrams</button>
+
+    <h3>Patterns</h3>
+    <button class="navbtn" data-target="hoc">🎩 HOC Pattern (withCart/User)</button>
+    <button class="navbtn" data-target="forms">📝 Forms (Formik + Yup)</button>
+    <button class="navbtn" data-target="storage">💾 localStorage</button>
+
+    <h3>Reference</h3>
+    <button class="navbtn" data-target="components">🧱 Every File Explained</button>
+    <button class="navbtn" data-target="lifecycle">⏱️ Lifecycle Examples</button>
+    <button class="navbtn" data-target="quiz">🧪 Quick Quiz</button>
+    <button class="navbtn" data-target="run">▶️ How To Run</button>
+  </nav>
+
+  <main>
+
+  <!-- OVERVIEW -->
+  <section id="overview" class="active">
+    <h2>📋 Project Overview</h2>
+    <p>This is a <b>React-based online shopping website</b> branded as <i>weShop / easyKart</i>. It lets a user:</p>
+    <ul>
+      <li>Browse a paginated, searchable, sortable product catalog</li>
+      <li>Open a product detail page</li>
+      <li>Add items to a cart (count badge in the nav)</li>
+      <li>View / edit / remove items in the cart</li>
+      <li>Sign up, log in, ask to reset password</li>
+    </ul>
+
+    <h3>The big picture in one sentence</h3>
+    <div class="card">
+      <p>👉 The browser loads <span class="filepath">index.html</span>, which runs <span class="filepath">src/main.jsx</span>, which mounts <span class="filepath">App.jsx</span>, which wraps everything in three <b>Context Providers</b> (<span class="pill p">User</span> <span class="pill g">Cart</span> <span class="pill b">Alert</span>) and then uses <b>React Router</b> to swap pages in/out depending on the URL. Each page calls helper functions in <span class="filepath">api.js</span> to fetch data over HTTP (axios) from <a href="https://dummyjson.com" style="color:#7dd3fc">dummyjson.com</a>, and the cart is persisted in <b>localStorage</b>.</p>
+    </div>
+
+    <h3>The mental model</h3>
+    <div class="diagram">
+   ┌──────────────────────────────────────────┐
+   │  Browser URL: /products/5?query=phone   │
+   └──────────────┬───────────────────────────┘
+                  │
+                  ▼
+   ┌──────────────────────────────────────────┐
+   │  index.html  ──▶  main.jsx ──▶ App.jsx  │
+   └──────────────┬───────────────────────────┘
+                  │ wraps children in...
+                  ▼
+   ┌──────────────────────────────────────────┐
+   │  UserProvider → CartProvider → Alert    │  ← shared state
+   └──────────────┬───────────────────────────┘
+                  │
+                  ▼
+   ┌──────────────────────────────────────────┐
+   │  &lt;Routes&gt; picks the right page         │
+   │  / → ProductListPage                    │
+   │  /products/:id → ProdDetail             │
+   │  /cart → CartPage  etc.                 │
+   └──────────────┬───────────────────────────┘
+                  │ page calls...
+                  ▼
+   ┌──────────────────────────────────────────┐
+   │  api.js (axios) → dummyjson.com         │
+   │                  → localStorage         │
+   └──────────────────────────────────────────┘
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack">
+    <h2>🧰 Tech Stack</h2>
+    <table>
+      <tr><th>Library</th><th>Why it's here</th></tr>
+      <tr><td><b>React 17</b></td><td>UI library — describes pages as "components" (small reusable functions that return HTML-like JSX).</td></tr>
+      <tr><td><b>Vite</b></td><td>Dev server &amp; build tool. Starts the app instantly; bundles for production.</td></tr>
+      <tr><td><b>react-router-dom v6</b></td><td>Maps URLs (<code>/</code>, <code>/cart</code>, <code>/products/5</code>) to specific components.</td></tr>
+      <tr><td><b>axios</b></td><td>HTTP client. Used in <span class="filepath">api.js</span> to GET/POST to the backend.</td></tr>
+      <tr><td><b>formik + yup</b></td><td>Form state management + validation (login, signup, forgot password).</td></tr>
+      <tr><td><b>tailwindcss</b></td><td>Utility classes for styling (<code>flex</code>, <code>p-2</code>, <code>bg-red-400</code>...).</td></tr>
+      <tr><td><b>react-icons</b></td><td>Pre-made SVG icons (cart, account, arrows, etc.).</td></tr>
+      <tr><td><b>lodash</b></td><td>Helper utilities (used here only for <code>range()</code> to build page numbers).</td></tr>
+    </table>
+
+    <h3>External services it talks to</h3>
+    <table>
+      <tr><th>URL</th><th>Used for</th><th>Where</th></tr>
+      <tr><td><code>https://dummyjson.com/products</code></td><td>Product list, search, sort, single product</td><td><span class="filepath">api.js</span></td></tr>
+      <tr><td><code>https://myeasykart.codeyogi.io/login</code></td><td>Login (POST email+password → returns token)</td><td><span class="filepath">LogIn.jsx</span></td></tr>
+      <tr><td><code>https://myeasykart.codeyogi.io/me</code></td><td>Get the logged-in user using the saved token</td><td><span class="filepath">providers/UserProvider.jsx</span></td></tr>
+      <tr><td><code>localStorage</code> (browser)</td><td>Cart contents + auth token</td><td>everywhere</td></tr>
+    </table>
+  </section>
+
+  <!-- FOLDER -->
+  <section id="folder">
+    <h2>📁 Folder Structure</h2>
+    <div class="diagram">
+final esaykart/
+├── index.html              ← starting HTML page, loads main.jsx
+├── package.json            ← dependencies + npm scripts
+├── vite.config.js          ← Vite dev-server config
+├── tailwind.config.js      ← Tailwind setup
+├── postcss.config.js       ← PostCSS (runs Tailwind)
+├── public/                 ← static assets served as-is
+│   ├── _redirects          ← Netlify SPA fallback (all paths → index.html)
+│   └── imgs/               ← logo + product images
+└── src/
+    ├── main.jsx            ← entry point, mounts &lt;App/&gt; into #root
+    ├── App.jsx             ← top-level: providers + &lt;Routes/&gt;
+    ├── index.css           ← Google fonts + tailwind directives
+    │
+    ├── Contexts.jsx        ← creates UserContext, CartContext, AlertContext
+    ├── withProvider.jsx    ← higher-order component utility
+    ├── providers/
+    │   ├── UserProvider.jsx  ← loads user with token; provides {user,isLoggedIn}
+    │   ├── CartProvider.jsx  ← loads/saves cart; provides {cart,addToCart,...}
+    │   └── AlertProvider.jsx ← simple {alert,setAlert} for error popups
+    │
+    ├── api.js              ← all axios calls live here
+    │
+    ├── Nav.jsx             ← top header with cart badge
+    ├── Footer.jsx          ← bottom footer
+    │
+    ├── ProductListPage.jsx ← home (search + sort + paginate + grid)
+    ├── ProdList.jsx        ← grid of &lt;Product/&gt; cards
+    ├── Product.jsx         ← one product card
+    ├── ProdDetail.jsx      ← single-product page with Add-to-Cart
+    │
+    ├── CartPage.jsx        ← /cart wrapper
+    ├── CartList.jsx        ← cart table + Update button
+    ├── CartRow.jsx         ← one row in the cart
+    ├── CartTotal.jsx       ← (empty placeholder)
+    ├── CartListpage.jsx    ← (unused legacy variant)
+    │
+    ├── LogIn.jsx           ← formik+yup login form
+    ├── SignUp.jsx          ← formik+yup signup form
+    ├── ForgotPswd.jsx      ← formik+yup email reset form
+    │
+    ├── AuthRoute.jsx       ← guard: if already logged in, redirect to /
+    ├── UserRoute.jsx       ← guard: if NOT logged in, redirect to /login (unused)
+    │
+    ├── Button.jsx          ← styled &lt;button&gt;
+    ├── Input.jsx           ← styled &lt;input&gt; (+ Formik-aware version)
+    ├── FormikHOC.jsx       ← wraps a component with Formik field props
+    ├── Loading.jsx         ← spinner + "Loading…"
+    ├── Err404.jsx          ← 404 page
+    ├── NoMatch.jsx         ← "No Result Found" inline message
+    ├── Test.jsx            ← sandbox page (/test) with dummy data
+    ├── dummy.js / DummyData.js / dataFromAPI.js  ← mock data files
+    └── favicon.svg
+    </div>
+  </section>
+
+  <!-- BOOT -->
+  <section id="boot">
+    <h2>🚀 Boot Sequence — what happens when you open the site</h2>
+    <p>Follow the numbered steps below; each one is a real file in your project.</p>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <b>Browser loads <span class="filepath">index.html</span></b><br/>
+        It contains an empty <code>&lt;div id="root"&gt;&lt;/div&gt;</code> and a script tag that loads <code>/src/main.jsx</code>. Vite serves this in dev; in production it's bundled.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <b><span class="filepath">main.jsx</span> mounts React</b><br/>
+        It calls <code>ReactDOM.render(&lt;BrowserRouter&gt;&lt;App/&gt;&lt;/BrowserRouter&gt;, root)</code>. <span class="pill b">BrowserRouter</span> lets React Router read the URL and listen to back/forward buttons.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <b><span class="filepath">App.jsx</span> nests the providers</b><br/>
+        Order matters! <span class="pill p">UserProvider</span> → <span class="pill g">CartProvider</span> → <span class="pill b">AlertProvider</span>. CartProvider needs to know if the user is logged in, so User must wrap it.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <b>UserProvider checks for a saved token</b><br/>
+        Reads <code>localStorage.getItem("token")</code>. If present, it does a GET to <code>myeasykart.codeyogi.io/me</code> with the token in the <code>Authorization</code> header. While that's happening it shows "Loading…". If invalid, the token is removed.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <b>CartProvider loads the cart</b><br/>
+        It calls <code>getCart()</code> (which reads <code>localStorage.getItem("my-cart")</code>) and turns the saved <code>{productId: quantity}</code> map into a real cart array by fetching each product from dummyjson.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <b>The page renders</b><br/>
+        <span class="filepath">App.jsx</span> draws <code>&lt;Nav/&gt;</code>, then a <code>&lt;Routes&gt;</code> block (which picks the right page for the current URL), then <code>&lt;Footer/&gt;</code>.
+      </div>
+    </div>
+
+    <h3>Code, with annotations</h3>
+<pre><span class="cmt">// main.jsx — the entry point</span>
+<span class="kw">import</span> ReactDOM <span class="kw">from</span> <span class="str">'react-dom'</span>
+<span class="kw">import</span> { BrowserRouter } <span class="kw">from</span> <span class="str">'react-router-dom'</span>
+<span class="kw">import</span> App <span class="kw">from</span> <span class="str">'./App'</span>
+
+ReactDOM.<span class="fn">render</span>(
+  &lt;React.StrictMode&gt;
+    &lt;BrowserRouter&gt;        <span class="cmt">// gives React Router URL awareness</span>
+      &lt;App /&gt;              <span class="cmt">// our whole app</span>
+    &lt;/BrowserRouter&gt;
+  &lt;/React.StrictMode&gt;,
+  document.<span class="fn">getElementById</span>(<span class="str">'root'</span>)  <span class="cmt">// the &lt;div id="root"&gt; in index.html</span>
+)</pre>
+
+<pre><span class="cmt">// App.jsx — providers + routes</span>
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">return</span> (
+    &lt;UserProvider&gt;          <span class="cmt">// 🧠 knows: who is logged in</span>
+      &lt;CartProvider&gt;        <span class="cmt">// 🛒 knows: items in cart</span>
+        &lt;AlertProvider&gt;     <span class="cmt">// 📢 knows: error messages</span>
+          &lt;Nav /&gt;
+          &lt;Routes&gt;
+            &lt;Route path=<span class="str">"/"</span> element={&lt;ProductListPage /&gt;} /&gt;
+            &lt;Route path=<span class="str">"/products/:id/"</span> element={&lt;ProdDetail /&gt;} /&gt;
+            &lt;Route path=<span class="str">"/cart"</span> element={&lt;CartPage /&gt;} /&gt;
+            &lt;Route path=<span class="str">"login"</span> element={&lt;AuthRoute&gt;&lt;Login/&gt;&lt;/AuthRoute&gt;} /&gt;
+            &lt;Route path=<span class="str">"sign-Up"</span> element={&lt;SignUp /&gt;} /&gt;
+            &lt;Route path=<span class="str">"forgotpswd"</span> element={&lt;ForgotPswd /&gt;} /&gt;
+            &lt;Route path=<span class="str">"*"</span> element={&lt;Err404 /&gt;} /&gt;
+          &lt;/Routes&gt;
+          &lt;Footer /&gt;
+        &lt;/AlertProvider&gt;
+      &lt;/CartProvider&gt;
+    &lt;/UserProvider&gt;
+  )
+}</pre>
+  </section>
+
+  <!-- PROVIDERS -->
+  <section id="providers">
+    <h2>🧠 Providers — the shared "brain" of the app</h2>
+    <p>React Context lets data sit at the top of the tree and any child grab it without prop-drilling. This app has three contexts in <span class="filepath">src/Contexts.jsx</span>:</p>
+<pre>export const UserContext  = createContext()
+export const CartContext  = createContext()
+export const AlertContext = createContext()</pre>
+
+    <p>Each one is "filled" by a matching Provider component in <span class="filepath">src/providers/</span>.</p>
+
+    <div class="grid3">
+      <div class="card">
+        <span class="pill p">UserProvider</span>
+        <h4>What it provides</h4>
+        <code>{`{ user, isLoggedIn, setUser }`}</code>
+        <h4>What it does on mount</h4>
+        <ul>
+          <li>Reads token from localStorage</li>
+          <li>If found → GET <code>/me</code> with that token</li>
+          <li>Shows "Loading…" while waiting</li>
+          <li>Invalid token? Removes it.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="pill g">CartProvider</span>
+        <h4>What it provides</h4>
+        <code>{`{ cart, cartCount, addToCart, updateCart }`}</code>
+        <h4>How it stores data</h4>
+        <ul>
+          <li>localStorage key <code>"my-cart"</code> stores <code>{`{productId: qty}`}</code></li>
+          <li>On load it fetches every product by id from dummyjson</li>
+          <li>Result: array of <code>{`{product, quantity}`}</code></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="pill b">AlertProvider</span>
+        <h4>What it provides</h4>
+        <code>{`{ alert, setAlert, removeAlert }`}</code>
+        <h4>Used by</h4>
+        <ul>
+          <li>Login form to flash "Invalid Credentials"</li>
+          <li>(easy to extend for any error toast)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>CartProvider, line-by-line</h3>
+<pre><span class="kw">function</span> <span class="fn">CartProvider</span>({ isLoggedIn, children }) {
+  <span class="kw">const</span> [cart, setCart] = <span class="fn">useState</span>([]);   <span class="cmt">// the array of {product, quantity}</span>
+
+  <span class="fn">useEffect</span>(() =&gt; {                          <span class="cmt">// runs whenever isLoggedIn changes</span>
+    <span class="kw">if</span> (isLoggedIn) {
+      <span class="fn">getCart</span>().then(<span class="fn">setCart</span>);            <span class="cmt">// (placeholder — same path)</span>
+    } <span class="kw">else</span> {
+      <span class="kw">const</span> saved = JSON.<span class="fn">parse</span>(localStorage.<span class="fn">getItem</span>(<span class="str">"my-cart"</span>) || <span class="str">"{}"</span>);
+      <span class="fn">quantityMapToCart</span>(saved);             <span class="cmt">// fetch each product, build array</span>
+    }
+  }, [isLoggedIn]);
+
+  <span class="kw">function</span> <span class="fn">addToCart</span>(productId, count) {
+    <span class="kw">const</span> qmap = cart.<span class="fn">reduce</span>((m,c) =&gt; ({...m,[c.product.id]:c.quantity}), {});
+    <span class="kw">const</span> newCart = { ...qmap, [productId]: (qmap[productId]||0) + count };
+    <span class="fn">updateCart</span>(newCart);                     <span class="cmt">// saves + refreshes</span>
+  }
+
+  <span class="kw">const</span> cartCount = cart.<span class="fn">reduce</span>((p,c) =&gt; p + c.quantity, 0);  <span class="cmt">// total items</span>
+
+  <span class="kw">return</span> &lt;CartContext.Provider value={{cart, cartCount, addToCart, updateCart}}&gt;
+           {children}
+         &lt;/CartContext.Provider&gt;
+}</pre>
+  </section>
+
+  <!-- ROUTES -->
+  <section id="routes">
+    <h2>🗺️ Routes Map</h2>
+    <p>React Router v6 looks at the URL and picks the matching <code>&lt;Route/&gt;</code>.</p>
+    <table>
+      <tr><th>URL</th><th>Component</th><th>What you see</th><th>Guard?</th></tr>
+      <tr><td><code>/</code></td><td>ProductListPage</td><td>Grid of products + search + sort + pagination</td><td>none</td></tr>
+      <tr><td><code>/products/:id</code></td><td>ProdDetail</td><td>Full product info + ADD TO CART</td><td>none</td></tr>
+      <tr><td><code>/cart</code></td><td>CartPage → CartList</td><td>Table of cart items</td><td>none</td></tr>
+      <tr><td><code>/login</code></td><td>LogIn</td><td>Email + password form</td><td><span class="pill p">AuthRoute</span> redirects to / if already logged in</td></tr>
+      <tr><td><code>/sign-Up</code></td><td>SignUp</td><td>Signup form</td><td>none</td></tr>
+      <tr><td><code>/forgotpswd</code></td><td>ForgotPswd</td><td>Email for password reset</td><td>none</td></tr>
+      <tr><td><code>/test</code></td><td>Test</td><td>Dev sandbox</td><td>none</td></tr>
+      <tr><td>any other</td><td>Err404</td><td>404 page</td><td>—</td></tr>
+    </table>
+
+    <h3>How does URL change happen?</h3>
+    <p>Two ways:</p>
+    <ol>
+      <li><b><code>&lt;Link to="/cart"&gt;</code></b> — like an <code>&lt;a&gt;</code> tag, but it changes the URL without reloading the page. Used everywhere (Nav, Footer, product cards…).</li>
+      <li><b><code>useSearchParams()</code></b> — reads/writes <code>?query=phone&amp;page=2</code> in the URL. Used in <span class="filepath">ProductListPage</span> to sync search/sort/page into the URL so refresh + back/forward work.</li>
+    </ol>
+
+    <details>
+      <summary>👉 Special: <code>useParams()</code> for dynamic URLs</summary>
+      <p>In <code>/products/:id</code>, the <code>:id</code> is a placeholder. Inside <span class="filepath">ProdDetail.jsx</span> it does <code>const id = +useParams().id;</code> to extract the number from the URL.</p>
+    </details>
+
+    <details>
+      <summary>👉 AuthRoute — protecting login from logged-in users</summary>
+<pre><span class="kw">function</span> <span class="fn">AuthRoute</span>({ user, children }) {
+  <span class="kw">if</span> (user) <span class="kw">return</span> &lt;Navigate to=<span class="str">"/"</span> /&gt;;
+  <span class="kw">return</span> children;
+}</pre>
+      <p>It receives <code>user</code> from <code>UserContext</code> (via <code>withUser</code>). If you're already signed in, visiting <code>/login</code> bounces you back home.</p>
+    </details>
+  </section>
+
+  <!-- PAGES -->
+  <section id="pages">
+    <h2>📄 Page-by-page Walkthrough</h2>
+
+    <details open>
+      <summary>🏠 ProductListPage (the home page)</summary>
+      <p>This is the most logic-heavy page. It does five things at once:</p>
+      <ol>
+        <li>Reads <code>?query=…&amp;sort=…&amp;page=…</code> from the URL using <code>useSearchParams</code></li>
+        <li>Calls <code>getProductList(sortBy, query, page, sortType)</code> in a <code>useEffect</code> whenever those params change</li>
+        <li>Stores the response in <code>productData</code>, toggles <code>loading</code></li>
+        <li>Renders search input, sort dropdown, grid (<code>ProdList</code>), and pagination links</li>
+        <li>When the user types or picks a sort it writes back into <code>searchParams</code> → URL changes → <code>useEffect</code> re-fires → new fetch</li>
+      </ol>
+      <div class="diagram">
+URL changes  ──▶  useSearchParams reads it  ──▶  useEffect fires
+        ▲                                                  │
+        │                                                  ▼
+   user types        ◀── setSearchParams ◀──   getProductList(...)
+                                                          │
+                                                          ▼
+                                                   setProductData(...)
+                                                          │
+                                                          ▼
+                                                    re-render grid
+      </div>
+    </details>
+
+    <details>
+      <summary>🛍️ Product (one card)</summary>
+      <p>Pure presentational. Receives <code>{ thumbnail, category, title, price, id }</code> and renders a card with a <code>&lt;Link to={"/products/"+id}&gt;</code>.</p>
+    </details>
+
+    <details>
+      <summary>🔍 ProdDetail (single product page)</summary>
+      <ul>
+        <li>Gets <code>id</code> from the URL with <code>useParams()</code></li>
+        <li>On mount: <code>getProductData(id)</code> → fills <code>product</code> state</li>
+        <li>Quantity input + ADD TO CART button → calls <code>addToCart(id, count)</code> from CartContext</li>
+        <li>Prev/Next links go to the previous/next product id</li>
+        <li>Wrapped in <code>withCart(...)</code> so it gets the cart methods as props</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>🛒 CartPage / CartList / CartRow</summary>
+      <p>CartPage is just a wrapper for CartList. CartList:</p>
+      <ul>
+        <li>Receives <code>cart</code> and <code>updateCart</code> from CartContext via <code>withCart</code></li>
+        <li>Maintains a local <code>quantityMap</code> while the user edits quantities (so it doesn't save on every keystroke)</li>
+        <li>Renders a <code>CartRow</code> for each item</li>
+        <li>"Update Cart" button calls <code>updateCart(quantityMap)</code> → CartProvider saves to localStorage and reloads</li>
+        <li>The ✕ icon in a row calls <code>onRemove(productId)</code> → deletes that key and updates</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>🔐 LogIn, SignUp, ForgotPswd</summary>
+      <p>All three use <b>Formik</b> for form state and <b>Yup</b> for validation. LogIn is the most complete — it actually hits the backend:</p>
+<pre>axios.<span class="fn">post</span>(<span class="str">"https://myeasykart.codeyogi.io/login"</span>, {
+   email: values.email,
+   password: values.myPassword
+}).then((r) =&gt; {
+   <span class="kw">const</span> { user, token } = r.data;
+   localStorage.<span class="fn">setItem</span>(<span class="str">"token"</span>, token);  <span class="cmt">// 💾 remember login</span>
+   bag.props.<span class="fn">setUser</span>(user);                  <span class="cmt">// update UserContext</span>
+}).catch(() =&gt; {
+   bag.props.<span class="fn">setAlert</span>({                       <span class="cmt">// show an error</span>
+     type: <span class="str">"error"</span>,
+     message: <span class="str">"Invalid Credentials..."</span>
+   });
+});</pre>
+      <p>SignUp and ForgotPswd just <code>console.log</code> for now — not wired to a real API.</p>
+    </details>
+
+    <details>
+      <summary>🚫 Err404 / NoMatch</summary>
+      <ul>
+        <li><b>Err404</b>: the catch-all page when no route matches.</li>
+        <li><b>NoMatch</b>: a small "No Result Found" snippet shown inline in the product list when search returns nothing.</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- API -->
+  <section id="api">
+    <h2>📡 The API Layer — <span class="filepath">src/api.js</span></h2>
+    <p>This file is the <b>only</b> place axios is imported outside of LogIn / UserProvider. Centralizing API calls is a common pattern — if the backend URL changes, you change it in one place.</p>
+
+    <h3>Functions exported</h3>
+    <table>
+      <tr><th>Function</th><th>Returns</th><th>Backend</th></tr>
+      <tr><td><code>getProductData(id)</code></td><td>Promise&lt;Product&gt;</td><td>GET <code>/products/{id}</code></td></tr>
+      <tr><td><code>getProductsByIds(ids)</code></td><td>Promise&lt;Product[]&gt;</td><td>Many GETs in parallel via <code>Promise.all</code></td></tr>
+      <tr><td><code>getProductList(sortBy, search, page, sortType)</code></td><td>Promise&lt;{data, meta}&gt;</td><td>GET <code>/products</code> or <code>/products/search?q=…</code></td></tr>
+      <tr><td><code>saveCart(cart)</code></td><td>Promise (resolved)</td><td>localStorage only</td></tr>
+      <tr><td><code>getCart()</code></td><td>Promise (resolved)</td><td>localStorage only</td></tr>
+    </table>
+
+    <h3>Anatomy of <code>getProductList</code></h3>
+<pre><span class="kw">export function</span> <span class="fn">getProductList</span>(sortBy, search, page, sortType) {
+  <span class="kw">const</span> limit = <span class="num">12</span>;                       <span class="cmt">// 12 per page</span>
+  <span class="kw">const</span> skip  = page ? (page-<span class="num">1</span>)*limit : <span class="num">0</span>; <span class="cmt">// pagination math</span>
+
+  <span class="kw">let</span> url    = <span class="str">`${BASE_URL}/products`</span>;
+  <span class="kw">let</span> params = { limit, skip };
+
+  <span class="kw">if</span> (search) {                              <span class="cmt">// switch endpoint if searching</span>
+    url = <span class="str">`${BASE_URL}/products/search`</span>;
+    params.q = search;
+  }
+  <span class="kw">if</span> (sortBy) {                              <span class="cmt">// add sort params</span>
+    params.sortBy = sortBy;
+    params.order  = sortType === <span class="str">"desc"</span> ? <span class="str">"desc"</span> : <span class="str">"asc"</span>;
+  }
+
+  <span class="kw">return</span> axios.<span class="fn">get</span>(url, { params }).<span class="fn">then</span>((r) =&gt; ({
+     data: r.data.products,                         <span class="cmt">// rename for our app</span>
+     meta: { total: r.data.total,
+             last_page: Math.<span class="fn">ceil</span>(r.data.total / limit) }
+  }));
+}</pre>
+
+    <h3>Why <code>Promise.all</code> in <code>getProductsByIds</code>?</h3>
+    <p>dummyjson doesn't have a "give me products with these ids" endpoint, so the code fires N parallel requests and waits for all of them. It's used by the cart provider to turn <code>{1:3, 5:2}</code> into rich product data.</p>
+  </section>
+
+  <!-- DATAFLOW -->
+  <section id="dataflow">
+    <h2>🔁 Data Flow Diagrams</h2>
+
+    <h3>1. Loading the home page (/)</h3>
+    <div class="diagram">
+User visits /
+   │
+   ▼
+ProductListPage mounts
+   │
+   ▼  useEffect fires (query/sort/page are empty defaults)
+   │
+   ▼
+api.js → getProductList(undefined, "", 1, undefined)
+   │
+   ▼
+axios.get("https://dummyjson.com/products?limit=12&skip=0")
+   │
+   ▼
+{ products: [...], total: 100 }   ← dummyjson responds
+   │
+   ▼
+setProductData({data, meta})
+   │
+   ▼
+&lt;ProdList products={...} /&gt; renders 12 &lt;Product/&gt; cards
+    </div>
+
+    <h3>2. Typing in the search box</h3>
+    <div class="diagram">
+input onChange="phone"
+   │
+   ▼
+setSearchParams({query:"phone", page:1})  ← URL becomes ?query=phone&page=1
+   │
+   ▼
+URL change → component re-renders → useEffect deps changed
+   │
+   ▼
+getProductList(undefined, "phone", 1) ──▶ /products/search?q=phone
+   │
+   ▼
+new list re-renders. Bonus: refresh keeps your search ✓
+    </div>
+
+    <h3>3. Clicking ADD TO CART</h3>
+    <div class="diagram">
+ProdDetail: Button click
+   │
+   ▼
+addToCart(id, count)        ← from CartContext via withCart()
+   │
+   ▼
+CartProvider computes new quantityMap = { ...old, [id]: old+count }
+   │
+   ▼
+updateCart(quantityMap)
+   │
+   ▼
+localStorage.setItem("my-cart", JSON.stringify(quantityMap))
+   │
+   ▼
+quantityMapToCart(quantityMap)
+   │
+   ▼
+getProductsByIds([1,5,...])   ← refetch product details
+   │
+   ▼
+setCart([{product, quantity}, ...])
+   │
+   ▼
+Nav re-renders → cartCount badge updates ✓
+    </div>
+
+    <h3>4. Login flow</h3>
+    <div class="diagram">
+User submits LogIn form
+   │
+   ▼ Formik validates with Yup schema
+   │
+   ▼ POST /login {email, password}
+   │
+   ▼ response: { token, user }
+   │
+   ▼ localStorage.setItem("token", token)
+   │
+   ▼ setUser(user)   ← updates UserContext
+   │
+   ▼ All consumers (Nav, AuthRoute, CartProvider) re-render
+    </div>
+  </section>
+
+  <!-- HOC -->
+  <section id="hoc">
+    <h2>🎩 The HOC (Higher-Order Component) Pattern</h2>
+    <p>A Higher-Order Component is a function that takes a component and returns a new component with extra props. The project uses one in <span class="filepath">withProvider.jsx</span> to inject Context values as props.</p>
+
+<pre><span class="kw">const</span> <span class="fn">withProvider</span> = (provider) =&gt; (Incoming) =&gt; (props) =&gt; {
+  <span class="kw">const</span> contextData = <span class="fn">useContext</span>(provider);    <span class="cmt">// grab context</span>
+  <span class="kw">return</span> &lt;Incoming {...props} {...contextData} /&gt;; <span class="cmt">// pass as props</span>
+};
+
+<span class="kw">export const</span> withUser  = <span class="fn">withProvider</span>(UserContext);
+<span class="kw">export const</span> withCart  = <span class="fn">withProvider</span>(CartContext);
+<span class="kw">export const</span> withAlert = <span class="fn">withProvider</span>(AlertContext);</pre>
+
+    <h3>Why bother?</h3>
+    <p>Instead of writing this everywhere…</p>
+<pre><span class="kw">const</span> { cart, cartCount } = <span class="fn">useContext</span>(CartContext);</pre>
+    <p>…you just wrap the export:</p>
+<pre><span class="kw">export default</span> <span class="fn">withCart</span>(Nav);     <span class="cmt">// Nav now gets cart, cartCount as props</span></pre>
+
+    <p><b>Used by:</b> <span class="filepath">Nav.jsx</span> (cartCount), <span class="filepath">ProdDetail.jsx</span> (addToCart), <span class="filepath">CartList.jsx</span> (cart + updateCart), <span class="filepath">AuthRoute.jsx</span> (user), <span class="filepath">LogIn.jsx</span> (setUser + setAlert), <span class="filepath">CartProvider</span> itself (isLoggedIn).</p>
+
+    <details>
+      <summary>🧩 Bonus HOC: FormikHOC.jsx</summary>
+      <p>A different HOC — it connects an <code>&lt;Input/&gt;</code> to Formik so it auto-receives value/onChange/error. Used in <code>Input.jsx</code> as <code>FormikInput</code>.</p>
+    </details>
+  </section>
+
+  <!-- FORMS -->
+  <section id="forms">
+    <h2>📝 Forms with Formik + Yup</h2>
+    <p>Three forms: <b>Login</b>, <b>SignUp</b>, <b>ForgotPswd</b>. They share a pattern:</p>
+    <ol>
+      <li>Define a <b>Yup schema</b> describing valid input</li>
+      <li>Define <b>initialValues</b></li>
+      <li>Define an <b>onSubmit</b> function (where the API call lives)</li>
+      <li>Use <code>useFormik(...)</code> or <code>withFormik({...})</code> to get <code>{handleSubmit, values, handleChange, errors, touched, isValid}</code></li>
+      <li>Bind those to the inputs</li>
+    </ol>
+
+<pre><span class="cmt">// SignUp.jsx</span>
+<span class="kw">const</span> schema = Yup.<span class="fn">object</span>().<span class="fn">shape</span>({
+  email:    Yup.<span class="fn">string</span>().<span class="fn">email</span>().<span class="fn">required</span>(),
+  password: Yup.<span class="fn">string</span>().<span class="fn">min</span>(<span class="num">8</span>).<span class="fn">required</span>(),
+  username: Yup.<span class="fn">string</span>().<span class="fn">required</span>()
+});
+
+<span class="kw">const</span> {handleSubmit, values, handleChange, errors, touched, isValid} =
+  <span class="fn">useFormik</span>({
+    initialValues: {email:<span class="str">""</span>, password:<span class="str">""</span>, username:<span class="str">""</span>},
+    onSubmit: <span class="fn">signupApi</span>,
+    validationSchema: schema
+  });</pre>
+
+    <p>The button is disabled until the form is valid:</p>
+<pre>&lt;button disabled={!isValid} type="submit"&gt; CONTINUE &lt;/button&gt;</pre>
+  </section>
+
+  <!-- STORAGE -->
+  <section id="storage">
+    <h2>💾 localStorage — what's stored in the browser</h2>
+    <p>localStorage is the browser's permanent key/value store. The app uses two keys:</p>
+    <table>
+      <tr><th>Key</th><th>Value shape</th><th>Set by</th><th>Read by</th></tr>
+      <tr><td><code>token</code></td><td>JWT string</td><td>LogIn after successful POST</td><td>UserProvider on every page load</td></tr>
+      <tr><td><code>my-cart</code></td><td><code>{`{"1":3,"5":2}`}</code></td><td>CartProvider.updateCart</td><td>CartProvider on mount</td></tr>
+    </table>
+
+    <h3>Quick example — try it in your browser console</h3>
+<pre>localStorage.<span class="fn">getItem</span>(<span class="str">"my-cart"</span>)
+<span class="cmt">// returns something like: '{"1":3,"5":2}'</span>
+
+JSON.<span class="fn">parse</span>(localStorage.<span class="fn">getItem</span>(<span class="str">"my-cart"</span>))
+<span class="cmt">// returns: { "1": 3, "5": 2 }</span></pre>
+
+    <p>The cart isn't stored as full product objects — only ids + quantities. The provider re-fetches product details from dummyjson every time the cart loads. That keeps prices/images fresh, but it also means an offline reload won't show product info.</p>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section id="components">
+    <h2>🧱 Every File Explained (Reference)</h2>
+    <table>
+      <tr><th>File</th><th>Role</th><th>Notes</th></tr>
+      <tr><td><span class="filepath">main.jsx</span></td><td>App entry</td><td>Renders <code>&lt;App/&gt;</code> inside <code>&lt;BrowserRouter/&gt;</code> into <code>#root</code>.</td></tr>
+      <tr><td><span class="filepath">App.jsx</span></td><td>Top-level layout</td><td>Wraps in 3 providers, renders Nav/Routes/Footer.</td></tr>
+      <tr><td><span class="filepath">Contexts.jsx</span></td><td>Context objects</td><td>Three <code>createContext()</code> calls.</td></tr>
+      <tr><td><span class="filepath">withProvider.jsx</span></td><td>HOC factory</td><td>Exports <code>withUser/withCart/withAlert</code>.</td></tr>
+      <tr><td><span class="filepath">providers/UserProvider.jsx</span></td><td>Auth state</td><td>Token → GET /me → exposes <code>user, isLoggedIn, setUser</code>.</td></tr>
+      <tr><td><span class="filepath">providers/CartProvider.jsx</span></td><td>Cart state</td><td>Reads localStorage, exposes <code>cart, cartCount, addToCart, updateCart</code>.</td></tr>
+      <tr><td><span class="filepath">providers/AlertProvider.jsx</span></td><td>Toast/alert</td><td>Just <code>alert, setAlert, removeAlert</code>.</td></tr>
+      <tr><td><span class="filepath">api.js</span></td><td>All axios calls</td><td>Talks to dummyjson + localStorage.</td></tr>
+      <tr><td><span class="filepath">Nav.jsx</span></td><td>Header bar</td><td>Logo, account icon, cart icon w/ count badge.</td></tr>
+      <tr><td><span class="filepath">Footer.jsx</span></td><td>Footer</td><td>Static links + copyright.</td></tr>
+      <tr><td><span class="filepath">ProductListPage.jsx</span></td><td>Home page</td><td>Search, sort, paginate, grid. Uses URL params.</td></tr>
+      <tr><td><span class="filepath">ProdList.jsx</span></td><td>Grid</td><td>Maps products → <code>&lt;Product/&gt;</code>.</td></tr>
+      <tr><td><span class="filepath">Product.jsx</span></td><td>Single card</td><td>Image, title, price, Show button.</td></tr>
+      <tr><td><span class="filepath">ProdDetail.jsx</span></td><td>Product page</td><td>One product, qty input, add-to-cart, prev/next.</td></tr>
+      <tr><td><span class="filepath">CartPage.jsx</span></td><td>/cart wrapper</td><td>Wraps CartList.</td></tr>
+      <tr><td><span class="filepath">CartList.jsx</span></td><td>Cart table</td><td>Manages a local quantityMap; Update button commits.</td></tr>
+      <tr><td><span class="filepath">CartRow.jsx</span></td><td>One row</td><td>Image, title, price, qty input, ✕ remove.</td></tr>
+      <tr><td><span class="filepath">CartTotal.jsx</span></td><td>Placeholder</td><td>Returns empty fragment — not yet implemented.</td></tr>
+      <tr><td><span class="filepath">CartListpage.jsx</span></td><td>Unused</td><td>Older variant kept around.</td></tr>
+      <tr><td><span class="filepath">LogIn.jsx</span></td><td>Login form</td><td>withFormik + withAlert + withUser; POSTs to /login.</td></tr>
+      <tr><td><span class="filepath">SignUp.jsx</span></td><td>Signup form</td><td>Formik+Yup; submit just console.log.</td></tr>
+      <tr><td><span class="filepath">ForgotPswd.jsx</span></td><td>Reset form</td><td>Formik+Yup; submit just console.log.</td></tr>
+      <tr><td><span class="filepath">AuthRoute.jsx</span></td><td>Login guard</td><td>If logged in, redirect to /.</td></tr>
+      <tr><td><span class="filepath">UserRoute.jsx</span></td><td>Logged-in guard</td><td>(Imports a missing file — currently broken, but unused.)</td></tr>
+      <tr><td><span class="filepath">Button.jsx</span></td><td>Styled button</td><td>One className + spreads props.</td></tr>
+      <tr><td><span class="filepath">Input.jsx</span></td><td>Styled input</td><td>Exports plain Input and <code>FormikInput</code>.</td></tr>
+      <tr><td><span class="filepath">FormikHOC.jsx</span></td><td>Connects field</td><td>Uses <code>useField(name)</code> from Formik.</td></tr>
+      <tr><td><span class="filepath">Loading.jsx</span></td><td>Spinner</td><td>Used while fetches resolve.</td></tr>
+      <tr><td><span class="filepath">Err404.jsx</span></td><td>404 page</td><td>Wildcard route.</td></tr>
+      <tr><td><span class="filepath">NoMatch.jsx</span></td><td>Inline empty</td><td>Used when search returns 0 results.</td></tr>
+      <tr><td><span class="filepath">Test.jsx</span></td><td>Sandbox</td><td>Routed at <code>/test</code>; uses dummy data.</td></tr>
+      <tr><td><span class="filepath">dummy.js / DummyData.js / dataFromAPI.js</span></td><td>Mock data</td><td>For local testing without the API.</td></tr>
+      <tr><td><span class="filepath">index.css</span></td><td>Fonts + Tailwind</td><td>Imports Google fonts + Tailwind directives.</td></tr>
+      <tr><td><span class="filepath">public/_redirects</span></td><td>Netlify config</td><td>Sends every path to index.html so React Router can take over.</td></tr>
+    </table>
+  </section>
+
+  <!-- LIFECYCLE -->
+  <section id="lifecycle">
+    <h2>⏱️ Lifecycle Examples (useState + useEffect)</h2>
+
+    <h3>useState — local component memory</h3>
+<pre><span class="kw">const</span> [count, setCount] = <span class="fn">useState</span>(<span class="num">1</span>);  <span class="cmt">// initial 1</span>
+<span class="cmt">// later:</span>
+<span class="fn">setCount</span>(count + <span class="num">1</span>);                <span class="cmt">// triggers a re-render</span></pre>
+
+    <h3>useEffect — run side-effects when something changes</h3>
+<pre><span class="fn">useEffect</span>(() =&gt; {
+  <span class="fn">getProductData</span>(id).then(<span class="fn">setProduct</span>);
+}, [id]);                          <span class="cmt">// runs whenever id changes</span></pre>
+
+    <p>Read the dependency array (<code>[id]</code>) as "rerun the effect when any of these change". An empty array <code>[]</code> means "run once after mount".</p>
+
+    <h3>Where this app uses them</h3>
+    <table>
+      <tr><th>File</th><th>Effect</th><th>Triggered when…</th></tr>
+      <tr><td>UserProvider</td><td>Fetch /me</td><td>Once on mount</td></tr>
+      <tr><td>CartProvider</td><td>Load cart</td><td><code>isLoggedIn</code> changes</td></tr>
+      <tr><td>ProductListPage</td><td>Fetch product list</td><td><code>sort</code>, <code>query</code>, or <code>page</code> changes</td></tr>
+      <tr><td>ProdDetail</td><td>Fetch product</td><td><code>id</code> changes (so Prev/Next refetches)</td></tr>
+      <tr><td>CartList</td><td>Sync local quantityMap</td><td><code>cart</code> changes</td></tr>
+    </table>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <h2>🧪 Quick Quiz — test your understanding</h2>
+    <p>Click an answer; correct turns green, wrong turns red.</p>
+
+    <div class="quiz">
+      <b>Q1.</b> Where is the cart stored between page reloads?
+      <button onclick="ans(this,false)">React state</button>
+      <button onclick="ans(this,true)">localStorage key "my-cart"</button>
+      <button onclick="ans(this,false)">The dummyjson server</button>
+      <button onclick="ans(this,false)">A cookie</button>
+    </div>
+
+    <div class="quiz">
+      <b>Q2.</b> Which file decides what component renders for a given URL?
+      <button onclick="ans(this,false)">main.jsx</button>
+      <button onclick="ans(this,true)">App.jsx (the &lt;Routes&gt; block)</button>
+      <button onclick="ans(this,false)">api.js</button>
+      <button onclick="ans(this,false)">Nav.jsx</button>
+    </div>
+
+    <div class="quiz">
+      <b>Q3.</b> What does <code>withCart(Nav)</code> do?
+      <button onclick="ans(this,false)">Adds a cart to the page</button>
+      <button onclick="ans(this,true)">Returns a new Nav that gets cart props from CartContext</button>
+      <button onclick="ans(this,false)">Saves Nav to localStorage</button>
+      <button onclick="ans(this,false)">Connects Nav to the dummyjson API</button>
+    </div>
+
+    <div class="quiz">
+      <b>Q4.</b> Why does ProductListPage put search/sort/page in the URL?
+      <button onclick="ans(this,false)">SEO</button>
+      <button onclick="ans(this,true)">So refresh / share-link / back button preserve the state</button>
+      <button onclick="ans(this,false)">Because Vite requires it</button>
+      <button onclick="ans(this,false)">For tailwind styling</button>
+    </div>
+
+    <div class="quiz">
+      <b>Q5.</b> Where do all axios calls live (mostly)?
+      <button onclick="ans(this,false)">main.jsx</button>
+      <button onclick="ans(this,false)">App.jsx</button>
+      <button onclick="ans(this,true)">api.js</button>
+      <button onclick="ans(this,false)">CartRow.jsx</button>
+    </div>
+  </section>
+
+  <!-- RUN -->
+  <section id="run">
+    <h2>▶️ How To Run This Project</h2>
+    <ol>
+      <li>Open a terminal in <span class="filepath">C:\Users\hp\OneDrive\Desktop\final esaykart</span></li>
+      <li>Install dependencies once: <code>npm install</code></li>
+      <li>Start the dev server: <code>npm run dev</code> — Vite prints a URL like <code>http://localhost:5173</code></li>
+      <li>Open that URL in your browser</li>
+      <li>To build for production: <code>npm run build</code> → output in <span class="filepath">dist/</span></li>
+      <li>To preview the build: <code>npm run serve</code></li>
+    </ol>
+
+    <h3>Suggested learning path through the code</h3>
+    <ol>
+      <li>Read <span class="filepath">main.jsx</span> → <span class="filepath">App.jsx</span></li>
+      <li>Read <span class="filepath">Contexts.jsx</span> + each Provider in <span class="filepath">providers/</span></li>
+      <li>Read <span class="filepath">api.js</span></li>
+      <li>Read <span class="filepath">ProductListPage.jsx</span> → <span class="filepath">ProdList.jsx</span> → <span class="filepath">Product.jsx</span></li>
+      <li>Read <span class="filepath">ProdDetail.jsx</span></li>
+      <li>Read <span class="filepath">CartList.jsx</span> → <span class="filepath">CartRow.jsx</span></li>
+      <li>Read <span class="filepath">LogIn.jsx</span> to see Formik + auth in action</li>
+      <li>Finish with <span class="filepath">withProvider.jsx</span> + <span class="filepath">AuthRoute.jsx</span> to understand the patterns</li>
+    </ol>
+
+    <div class="card">
+      <h3>💡 Try these mini-exercises</h3>
+      <ul>
+        <li>Add a <b>"Clear cart"</b> button in CartList that calls <code>updateCart({})</code>.</li>
+        <li>In Nav, show a 🔴 dot if <code>cartCount &gt; 0</code>.</li>
+        <li>Implement <code>CartTotal.jsx</code> — sum <code>product.price * quantity</code> for each item.</li>
+        <li>In ProductListPage, add a "items per page" dropdown by passing <code>limit</code> through to <code>api.js</code>.</li>
+        <li>Show the logged-in user's name in Nav (consume <code>UserContext</code>).</li>
+      </ul>
+    </div>
+  </section>
+
+  </main>
+</div>
+
+<footer>
+  Built for understanding the <b>weShop / easyKart</b> codebase. Open this HTML file in any browser — works fully offline.
+</footer>
+
+<script>
+  // Tab navigation
+  const buttons = document.querySelectorAll('.navbtn');
+  const sections = document.querySelectorAll('main section');
+  buttons.forEach(b => b.addEventListener('click', () => {
+    buttons.forEach(x => x.classList.remove('active'));
+    sections.forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById(b.dataset.target).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }));
+
+  // Quiz feedback
+  function ans(btn, correct){
+    btn.classList.remove('correct','wrong');
+    btn.classList.add(correct ? 'correct' : 'wrong');
+  }
+</script>
+
+</body>
+</html>
